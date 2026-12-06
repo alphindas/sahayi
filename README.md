@@ -36,12 +36,26 @@ and YouTube; long-term memory and a morning briefing; job search with a tailored
 ### Tool choice and speed
 | What | Result | How it was measured |
 |---|---|---|
-| Right tool chosen | **TBD** % of 102 commands (date TBD) | `evals/run_evals.py`, one run, text only (10 are real speech-to-text output); tools not run |
-| Stop talking -> first sound, p50 / p95 (since the IPv4 fix, 5 Dec 2026) | **TBD** / **TBD** ms, n = **TBD** | `evals/latency_report.py` |
-| The same, all turns 2-5 Dec 2026 | 5337 / 9731 ms, n = 173 | includes older code and the network fault below |
+| Right tool chosen | **99 %** (101 of 102 commands), 6 Dec 2026. n = 1; repeated runs pending | `evals/run_evals.py`, one run, text only (10 are real speech-to-text output); tools not run |
+| Stop talking -> first sound, **all turns since 2 Dec 2026** (headline) | median **5.4 s**, p95 **9.7 s**, n = 219 | `evals/latency_report.py` |
+| The same, since the IPv4 fix (5 Dec 2026) | median 5.9 s, n = 35 (small, see below) | `evals/latency_report.py` |
 
-The latency includes about 1.2 s of silence that DAS waits to be sure you have finished. On this PC,
-IPv6 connections used to hang; DAS has tried IPv4 first since 5 Dec 2026.
+The one miss (#57) answered "200 cents" correctly without calling the tool.
+
+**Where the time goes (median per stage):**
+
+| Stage | Time |
+|---|---|
+| Waiting for silence (VAD, fixed) | 1.2 s |
+| Speech to text | about 1.0 s |
+| Model, first token | about 0.8 s |
+| Text to speech, first audio | about 1.3 s |
+
+**About the IPv4 fix.** On this PC, IPv6 connections used to hang; DAS has tried IPv4 first since 5 Dec 2026.
+It removed a delay of about 10 s on the first request after start (first token 10.9 s -> 0.67 s on the first
+turn). It did not change the median, because later turns already reused the open connection. The
+35-turn sample after the fix is small and mostly tool-heavy test turns on fallback models, so its 5.9 s
+median is not a clean comparison with the 219-turn headline.
 
 ## Architecture
 ```mermaid

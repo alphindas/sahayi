@@ -19,8 +19,8 @@
 | 52-60 s | End card with the numbers below | |
 
 ## End card
-- Right tool: **TBD** % of 102 commands
+- Right tool: **99 %** of 102 commands (101/102, n=1 run; repeated runs pending)
 - Malayalam + English speech: 4.9 % character errors on held-out sentences (normalized; 37.5 % raw), 10 sentences, one speaker
-- First sound: **TBD** s (p50)
-- **TBD** automated tests
+- First sound: **5.4 s** median, 9.7 s p95 (219 turns since 2 Dec)
+- **1,472 Python + 52 UI tests** pass (29 Python tests skipped)
 - "Nothing is sent or changed outside the PC without a yes"

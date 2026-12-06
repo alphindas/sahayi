@@ -1454,8 +1454,20 @@ CLAUDE.md lists coding help as postponed; it was brought forward on 5 Dec, witho
 - Latency is reported twice, with dates: all turns since 2 Dec, and since the IPv4 fix (5 Dec 09:36).
 - Tool choice: one full run of all 92 commands, replacing the 22-command rerun list.
 
-**Not done yet:** the measured numbers (README and DEMO say TBD), a real trace to Langfuse, the demo
-video.
+**Measured numbers (6 Dec, `evals/results-2026-12-06-101502.json`)**
+- Tool choice 99 % (101/102), n = 1 run; repeated runs pending. The miss (#57) answered "200 cents"
+  correctly without the tool.
+- Latency headline: all turns since 2 Dec, median 5.4 s, p95 9.7 s to first sound (219 turns). Time per
+  stage: VAD wait 1.2 s (fixed), speech to text ~1.0 s, model first token ~0.8 s, speech first audio ~1.3 s.
+- The IPv4 fix removed a ~10 s first-request delay (first token 10.9 s -> 0.67 s on the first turn after
+  start) but did not change the median, since later turns already reused the connection. The post-fix
+  sample (35 turns, 5.9 s median) is small and mostly tool-heavy test turns on fallback models, so it is
+  reported but not used as the headline. Alternative: headline the post-fix number (too few turns).
+
+**Not done yet:** the demo video.
+
+**Checked 5 Dec:** a real trace in Langfuse has Input/Output empty; only timings, model and token counts
+arrive. Tests on 6 Dec: 1472 Python passed (29 skipped), 52 UI passed.
 
 **Speech test result (5 Dec, `results-2026-12-05-114204.json`)**
 - Raw WER 44.6 %, CER 39.4 %. Normalized WER 5.0 %, CER 1.3 %. Both are always reported.
