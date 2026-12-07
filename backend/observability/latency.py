@@ -16,7 +16,7 @@ Stages (all in milliseconds):
   approval_wait    (log only) total time the user took to answer approvals: from DAS
                    finishing its question until the answer
 
-Also in the log (when known): route, route_reason, model, models, escalated, prompt_tokens,
+Also in the log (when known): route, route_reason, model, models, escalated, nudged, prompt_tokens,
 cached_tokens, completion_tokens, stt_engine, tts_engine.
 
 Counts: stt_calls and tts_calls are how many Sarvam requests the turn used; tool_calls

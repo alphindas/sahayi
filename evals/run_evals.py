@@ -2,8 +2,9 @@
 
 For each command in evals/commands.jsonl, ask the real LLM which tool it would call first,
 the same way DAS does: the router picks the model, prompt and tool bundle; a bad first reply
-from the small model is escalated to the big one. "none" means the right answer is to just
-talk. Escalations are counted. (No fallback to a third model here: if a model's limit does
+from the small model is escalated to the big one; a reply that claims an action but calls no
+tool is asked again once (backend/brain/claims.py). "none" means the right answer is to just
+talk. Escalations and such retries ("nudges") are counted. (No fallback to a third model here: if a model's limit does
 not clear, that command is "not measured".)
 
 IMPORTANT
@@ -35,6 +36,7 @@ from groq import Groq, RateLimitError
 
 from backend import config, net
 from backend.brain import groq_usage, router
+from backend.brain.claims import CALL_THE_TOOL_NOTE, claims_without_tool
 from backend.brain.prompts import build_system_prompt, build_time_note
 from backend.tools.executor import Executor
 
@@ -76,8 +78,9 @@ def retry_after_seconds(error):
         return None
 
 
-def ask(client, model, route, text, executor, sleep=time.sleep, history=()):
-    """One model, one command. Returns (answer_text, calls), or NOT_MEASURED / "error:<Name>"."""
+def ask(client, model, route, text, executor, sleep=time.sleep, history=(), follow_up=()):
+    """One model, one command. Returns (answer_text, calls), or NOT_MEASURED / "error:<Name>".
+    follow_up: messages after the question (the "call the tool" retry)."""
     rate_waits = 0
     other_failures = 0
     while True:
@@ -88,7 +91,8 @@ def ask(client, model, route, text, executor, sleep=time.sleep, history=()):
                 messages=[{"role": "system", "content": build_system_prompt(route)},
                           *history,
                           {"role": "system", "content": build_time_note(text)},
-                          {"role": "user", "content": text}],
+                          {"role": "user", "content": text},
+                          *follow_up],
                 tools=executor.schemas(route), tool_choice="auto", stream=False,
                 **router.model_params(model),
             )
@@ -128,21 +132,29 @@ def first_tool_choice(client, text, executor=None, sleep=time.sleep, info=None, 
     executor = executor or Executor()
     info = {} if info is None else info
     route, _ = router.pick_route(text)
-    info.update(route=route, escalated=None)
+    info.update(route=route, escalated=None, nudged=False)
+    follow_up = []
     while True:
         model = router.chain(route)[0]
         info["model"] = model
-        reply = ask(client, model, route, text, executor, sleep, history)
+        reply = ask(client, model, route, text, executor, sleep, history, follow_up)
         if isinstance(reply, str):
             return reply
         problem = "badly formed tool call" if reply is None else (
             router.check_first_reply(*reply, executor) if route == router.SMALL else None)
         if problem is None:
             said, calls = reply
+            if not info["nudged"] and claims_without_tool(said, calls, text):
+                info["nudged"] = True               # as DAS does: ask once more, "call the tool"
+                follow_up = [{"role": "assistant", "content": said},
+                             {"role": "system", "content": CALL_THE_TOOL_NOTE}]
+                sleep(PAUSE_SECONDS)
+                continue
             info["said"] = said[:SAID_CHARS]
             return calls[0]["name"] if calls else "none"
         info["escalated"] = problem
         route = router.BIG
+        follow_up = []                         # DAS builds the messages afresh for the big model
         sleep(PAUSE_SECONDS)
 
 
@@ -182,6 +194,7 @@ def summarize(commands, results, details=None):
         "accuracy_max": max(scored) if scored else None,
         "per_run": per_run, "misses": misses,
         "escalations": sum(bool(d.get("escalated")) for run in details or [] for d in run),
+        "nudges": sum(bool(d.get("nudged")) for run in details or [] for d in run),
         "routing": [{"run": r + 1, "id": commands[i]["id"], **{k: v for k, v in d.items() if k != "said"}}
                     for r, run in enumerate(details or []) for i, d in enumerate(run) if d],
     }
@@ -301,6 +314,7 @@ def main():
     for row in report["routing"]:
         if row.get("escalated"):
             print(f"  ESCALATED #{row['id']} (run {row['run']}): {row['escalated']}")
+    print(f"'call the tool' retries (a reply claimed an action without a tool): {report['nudges']}")
     for miss in report["misses"]:
         print(f"  MISS #{miss['id']} {miss['text']!r}: expected {miss['expected']}, got {miss['got']}, said {miss['said']}")
     print("Text-level eval: tools were not run and speech recognition is not tested (that is Phase 9).")

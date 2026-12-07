@@ -331,8 +331,8 @@ class RefusedMidStream(Stream):
 def test_a_refused_tool_call_is_asked_again_once(failure, capsys):
     log = []
     first = api_error(400, REFUSED) if failure == "at the request" else RefusedMidStream()
-    agent = make_agent(lambda model, n: first if n == 1 else [chunk("Done now.")], "check my mail")
-    assert run(agent, log) == ["Done now."]
+    agent = make_agent(lambda model, n: first if n == 1 else [chunk("Your inbox is empty.")], "check my mail")
+    assert run(agent, log) == ["Your inbox is empty."]
     assert [r["model"] for r in agent.requests] == [BIG, BIG] and log == []
     assert "asking once more" in capsys.readouterr().out
 

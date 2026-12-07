@@ -1583,3 +1583,57 @@ showed. The halo breathes from the orb loop, not CSS, and only while awake: asle
 still (decided by me, to keep sleeping cheap). GPU with it breathing asleep too: 6.0 -> 8.3 %,
 listening 32.8 -> 35.2 % (30 s each, one run; readings vary by a few points). Asleep was not
 measured again after holding it still.
+
+## Final build: "claimed but didn't act" and the final README (7 Dec 2026)
+
+**Bug (eval of 7 Dec, `results-2026-12-07-102359.json`, #7).** "ശബ്ദം കുറയ്ക്കൂ" (turn the volume
+down) was answered "ശബ്ദം കുറയ്ക്കുന്നു." ("lowering the volume") with no tool call, so nothing
+happened. The same command passed on 6 Dec: the small model (gpt-oss-20b, temperature 0.6) sometimes
+writes the confirmation and skips the call.
+
+**Cause in the code.** The small model's first reply is held back and checked before it is spoken
+(`router.check_first_reply`), but without a tool call that check only looked for empty or garbled
+text. A fluent false claim passed. On the big route nothing was checked at all.
+
+**Decided**
+- `backend/brain/claims.py`: word lists, sentence by sentence. English: "lowering / opening /
+  setting...", "I'll open", "let me check", "I've muted", "has been set", "is now at", and short
+  sentences like "Volume lowered." or "Done.". Malayalam: an action stem + ന്നു / കയാണ്
+  (കുറയ്ക്കുന്നു, വെക്കുന്നു, തുറക്കുന്നു, ചെയ്യുന്നു, ഓഫാക്കുന്നു...) and past forms (കുറച്ചു, തുറന്നു,
+  എടുത്തു, ചെയ്തു...). Not a claim: a question, a sentence that says it can't (can't, not; ...ില്ല),
+  a translation request.
+- `backend/brain/agent.py`: before any tool has run, a reply with no tool call that claims an action
+  gets ONE more try on the same model, with the reply and a system note: "...you called no tool, so
+  nothing happened. If the user asked for an action, call the tool for it now. If they did not, give
+  your answer again." On the small route the claim was held back, so it is never said. On the big
+  route it was already said; the retry still makes the action happen. A second claim is let through
+  (it may be a false alarm of the word lists). `last_turn["nudged"]` and a log line record it.
+- `evals/run_evals.py` does the same, and counts it ("nudges"), so the next eval measures DAS as it is.
+- Alternatives: escalate to the big model (uses the scarcer big quota, and the small model usually
+  gets it right when told); `tool_choice="required"` (breaks chit-chat, which must call no tool);
+  a stronger prompt alone (the rule "call the tool without saying anything first" was already there).
+- Checked on 1,043 logged DAS lines: the 66 it flags are all real action confirmations (which in
+  real turns come after a tool ran, and are not checked). No chit-chat was flagged.
+
+**Not caught:** a correct answer given without the tool (6 Dec, #57: "200 cents." without
+`convert`). It claims nothing. The prompt rule for conversions stays the only guard there.
+
+**Numbers stated in README** (no new live runs: no Groq calls in this block)
+- Tool choice: 99 % on 2 runs (6 and 7 Dec, 101/102 each), measured before this fix.
+- Latency: the 6 Dec README said "n = 219"; 219 was the number of logged turns, of which 208 have a
+  stop-talking-to-first-sound time. Median 5.4 s and p95 9.7 s are right for those 208 turns (2-5 Dec).
+  With the 11 turns of 7 Dec: median 5.4 s, p95 10.1 s (219). The README now says 208, with the date.
+- The README screenshot is `shots/final-speaking.png` copied to `docs/images/dashboard.png` (`shots/`
+  is gitignored). It shows the weather town, the Sarvam balance and a demo alarm caption; no names,
+  addresses or messages.
+- The README calls Claude Code jobs "fenced in", not "sandboxed": at level "run" tests execute the
+  project's code.
+
+**Tests.** `tests/test_claims.py`: 23 claims and 17 non-claims in both languages; the agent holds the
+claim back, retries once on the same model and runs the tool (English and Malayalam); only once; no
+retry after a tool ran, without tools, or for a translation; the big route; the eval does the same.
+
+**Full run (7 Dec):** 1522 Python passed (29 skipped), 52 UI passed. Two older tests had a fake
+model say "Okay, done." / "Done now." with no tool call; the new check rightly retried them. Their
+fake replies are now neutral ("Okay.", "Your inbox is empty."); what they test (the cached prefix,
+the retry of a refused tool call) is unchanged.

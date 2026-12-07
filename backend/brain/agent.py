@@ -13,6 +13,7 @@ from groq import Groq
 
 from backend import config
 from backend.brain import groq_usage, router
+from backend.brain.claims import CALL_THE_TOOL_NOTE, claims_without_tool
 from backend.brain.live_state import without_old_answers
 from backend.brain.prompts import build_system_prompt, build_time_note
 from backend.brain.sentences import SentenceSplitter, ThinkFilter
@@ -109,7 +110,7 @@ class Agent:
         if self.limits is None:
             self.limits = router.Limits()
         stats = self.last_turn = {"route": route, "route_reason": why, "model": None, "models": [], "escalated": None,
-                                  "prompt_tokens": 0, "cached_tokens": 0, "completion_tokens": 0}
+                                  "nudged": False, "prompt_tokens": 0, "cached_tokens": 0, "completion_tokens": 0}
         self._memories = store.relevant(question) if question else []
         if self._memories and ctx is not None:
             ctx.used_memory = True                      # keep this turn's words off the console
@@ -125,12 +126,14 @@ class Agent:
         use_tools = executor is not None and ctx is not None
         rounds = 0
         retried = False             # a refused tool call is asked again at most once
+        nudged = False              # a reply that claims an action without a tool: asked again once
         while rounds < MAX_ROUNDS:
             # The small model's FIRST reply is held back and checked before anything is
             # said or run. Nothing has happened yet, so it can safely be thrown away.
             hold = route == router.SMALL and use_tools and rounds == 0
             schemas = executor.schemas(route) if use_tools else None
             problem, text, calls = None, "", []
+            claimed = False         # the reply says it did something, but called no tool
             before = (stats["prompt_tokens"], stats["cached_tokens"], stats["completion_tokens"])
             try:
                 stream = self._open_stream(route, messages, schemas, cancel, stats)
@@ -145,12 +148,15 @@ class Agent:
                     if cancel.is_set():
                         return
                     problem = router.check_first_reply(text, calls, executor)
-                    if problem is None:
+                    claimed = problem is None and not nudged and claims_without_tool(text, calls, question)
+                    if problem is None and not claimed:
                         if calls and all(executor.tools[c["name"]].group in QUIET_GROUPS for c in calls):
                             held, text = [], ""      # "Setting a timer." + "Timer set." -> only the second
                         yield from held
                 else:
-                    text, calls = yield from reader
+                    text, calls = yield from reader     # already said: a retry can only add the action
+                    claimed = use_tools and rounds == 0 and not nudged and claims_without_tool(
+                        text, calls, question)
             except groq.APIError as e:
                 # Groq itself refuses a reply whose tool call does not fit the schema.
                 # rounds == 0 means no tool has run yet, so asking again repeats no action.
@@ -173,6 +179,15 @@ class Agent:
                 groq_usage.add(stats["model"], stats["prompt_tokens"] - before[0],
                                stats["cached_tokens"] - before[1],
                                stats["completion_tokens"] - before[2])
+
+            if claimed and not cancel.is_set():
+                # "Lowering the volume." with no tool call: nothing happened. On the small route
+                # the reply was held back, so nothing was said; ask again, once.
+                nudged = stats["nudged"] = True
+                print("[DAS] the reply claims an action but called no tool; asking once more.")
+                messages.append({"role": "assistant", "content": text})
+                messages.append({"role": "system", "content": CALL_THE_TOOL_NOTE})
+                continue
 
             if problem:
                 print(f"[DAS] router: escalated to the big model: {problem}")

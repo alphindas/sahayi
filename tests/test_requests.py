@@ -59,7 +59,7 @@ def note_position(request):
 @pytest.mark.parametrize("text", ["Set an alarm for 7.", "Mail Rahul that I am late"])      # both routes
 def test_consecutive_turns_send_a_byte_identical_prefix(monkeypatch, text):
     monkeypatch.setattr(config, "DEV", False)
-    agent = make_agent(lambda n: [chunk("Okay, done.")])
+    agent = make_agent(lambda n: [chunk("Okay.")])      # not "done": that would be a claim without a tool
     for _ in range(HISTORY_MESSAGES // 2):
         turn(agent, text, Executor())
     for before, after in zip(agent.sent, agent.sent[1:]):
