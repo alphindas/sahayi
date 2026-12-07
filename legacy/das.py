@@ -1,3 +1,4 @@
+# First single-file prototype, kept for history. Not used by Sahayi.
 """
 DAS - Phase 1: wake word -> listen -> understand -> reply out loud.
 English + Malayalam. Runs on Windows.

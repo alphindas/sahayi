@@ -47,7 +47,7 @@ def first_tools(text):
 
 
 @pytest.mark.parametrize("text", ["Mail Rahul that the report is ready",
-                                  "Email Pavani saying I will be late.",
+                                  "Email Meera saying I will be late.",
                                   "Send an email to myself saying test it."])
 def test_a_new_email_does_not_search_the_inbox_first(text):
     assert first_tools(text) == ["send_email"]

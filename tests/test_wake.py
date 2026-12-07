@@ -1,4 +1,5 @@
-"""The wake word must get exactly the same audio, and give exactly the same scores, as das.py.
+"""The wake word must get exactly the same audio, and give exactly the same scores, as
+legacy/das.py (the first prototype).
 
 tests/data/hey_jarvis_tts.wav is "Hey Jarvis" from the Windows voice Zira (16 kHz mono int16).
 """
@@ -44,7 +45,7 @@ def make_audio():
 
 
 def das_py_scores(model, audio):
-    """Exactly what das.py does: reset, then predict on each 1280-sample int16 frame."""
+    """Exactly what legacy/das.py does: reset, then predict on each 1280-sample int16 frame."""
     model.reset()
     return [max(model.predict(audio[i:i + config.FRAME]).values())
             for i in range(0, len(audio), config.FRAME)]
@@ -84,7 +85,7 @@ def test_backend_wake_path_gives_the_same_scores_as_das_py(model, monkeypatch):
     wake.wait_for_wake_word(model, FeedAfterFlush(audio))
 
     # Same frames, same order, nothing dropped or repeated, no extra reset in between:
-    # every score up to the wake must match das.py to the last digit.
+    # every score up to the wake must match legacy/das.py to the last digit.
     assert seen == expected[:len(seen)]
     assert seen[-1] >= config.WAKE_THRESHOLD
 

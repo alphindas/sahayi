@@ -62,7 +62,7 @@ class Player:
 
     def start(self):
         """Open the speaker. It is opened only for a reply and closed before DAS listens
-        for the wake word, like das.py. (This was tested as a cause of missed wakes and
+        for the wake word, like legacy/das.py. (This was tested as a cause of missed wakes and
         ruled out; it is kept because nothing should play while DAS listens.)"""
         if self._stream is not None:
             return

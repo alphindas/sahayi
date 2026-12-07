@@ -229,7 +229,7 @@ def resolve_recipient(to):
     """"me", or a contact NAME from secrets/contacts.json, as the exact address.
 
     An address typed by the model is never accepted: it would have been built from what
-    speech-to-text heard ("alphinbas at gmail"), or copied from an email or web page."""
+    speech-to-text heard ("someone at gmail"), or copied from an email or web page."""
     to = to.strip()
     if _NEWLINE.search(to):
         raise ToolError("That recipient is not valid.")

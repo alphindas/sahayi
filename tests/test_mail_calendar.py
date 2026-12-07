@@ -176,8 +176,8 @@ def test_new_email_needs_to_and_subject():
 
 def test_an_address_is_never_accepted_from_the_model(gmail):
     save_contacts(priya="priya@example.com")
-    for spoken in ("a@b.com", "alphinbas@gmail.com", "priya@example.com", "Priya <priya@example.com>",
-                   "a@b.com\nBcc: evil@x.com", "not an address @", "alphinbas.gmail.com"):
+    for spoken in ("a@b.com", "someone@gmail.com", "priya@example.com", "Priya <priya@example.com>",
+                   "a@b.com\nBcc: evil@x.com", "not an address @", "someone.gmail.com"):
         with pytest.raises(ToolError):
             mc.resolve_recipient(spoken)
 
@@ -189,8 +189,8 @@ def test_myself_is_the_logged_in_gmail_address(gmail, word):
 
 
 def test_the_question_and_card_show_the_exact_address(gmail, tmp_path):
-    save_contacts(pavani={"email": "pavani.k@example.com", "phone": "+919876543210"})
-    for to, address in (("Pavani", "pavani.k@example.com"), ("myself", gmail.my_address)):
+    save_contacts(meera={"email": "meera.k@example.com", "phone": "+919876543210"})
+    for to, address in (("Meera", "meera.k@example.com"), ("myself", gmail.my_address)):
         ctx, asked = make_ctx(tmp_path, answer=False)
         Executor().run_call("send_email", json.dumps({"to": to, "subject": "Hi", "body": "test"}), ctx)
         question, details = asked[0]
@@ -198,12 +198,12 @@ def test_the_question_and_card_show_the_exact_address(gmail, tmp_path):
 
 
 def test_contact_name_is_resolved(capsys):
-    save_contacts(Priya="priya@example.com", bad="nope", pavani={"phone": "+919876543210"})
+    save_contacts(Priya="priya@example.com", bad="nope", meera={"phone": "+919876543210"})
     assert mc.resolve_recipient("priya") == "priya@example.com"
     with pytest.raises(ToolError, match="no contact"):
         mc.resolve_recipient("nobody")
     with pytest.raises(ToolError, match="has no email address"):       # saved, phone only
-        mc.resolve_recipient("Pavani")
+        mc.resolve_recipient("Meera")
     with pytest.raises(ToolError):
         mc.resolve_recipient("bad")
 

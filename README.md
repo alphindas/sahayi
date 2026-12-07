@@ -7,8 +7,6 @@ Wake word: 'Hey Jarvis' (a custom 'Sahayi' wake word is a future step).
 
 ![Sahayi: listening, thinking, speaking in Malayalam, asking for approval, compact mode](docs/images/sahayi-demo.gif)
 
-**Demo video: coming soon.**
-
 - Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Why it is built this way: [docs/DECISIONS.md](docs/DECISIONS.md)
 - 60-second demo script: [docs/DEMO.md](docs/DEMO.md)
@@ -40,7 +38,7 @@ for a follow-up.
 | Right tool chosen | **99 %** (101 of 102 commands) on each of **2 runs** (6 and 7 Dec 2026), measured before the "claimed but didn't act" fix below | `evals/run_evals.py`. Typed text, tools not run. 10 of the 102 are real Sarvam output of Malayalam speech |
 | Malayalam speech to text, held-out set | CER **4.9 %** normalized, **37.5 %** raw | 10 new sentences, 27 words, one speaker, Sarvam saaras:v4 (`evals/wer/`) |
 | Stop talking -> first sound | median **5.4 s**, p95 **9.7 s** | 208 voice turns with a full timing, 2-5 Dec 2026 (`evals/latency_report.py`) |
-| Automated tests | **1,522 Python** (29 skipped) + **52 UI**, all passing on 7 Dec 2026 | `pytest` and `npm test` |
+| Automated tests | **1,525 Python** (29 skipped) + **52 UI**, all passing on 7 Dec 2026 | `pytest` and `npm test` |
 
 **Tool choice.** The two misses were different: on 6 Dec "How many cents is 2 acres?" was answered
 correctly ("200 cents") without the conversion tool; on 7 Dec "ശബ്ദം കുറയ്ക്കൂ" (turn the volume down)
@@ -197,6 +195,8 @@ cd ui ; npm test
 ```
 
 ## Credits and licences
+Sahayi's own code is MIT. Dependencies keep their own licences; Piper (piper-tts) is GPL-3.0 and is installed separately, not bundled.
+
 - **Malayalam offline voice:** Piper voice trained on the IMaSC corpus (Gopinath, Thennal, Nair,
   Swaraj, Sachin, 2022; thennal.net). The model is released under Apache 2.0 on the author's page; the
   IMaSC data is CC BY-SA 4.0. The download itself states no licence, so ask the author before any

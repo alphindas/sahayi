@@ -1,3 +1,5 @@
+Build history: the prompts used phase by phase. Some plans changed later; see DECISIONS.md.
+
 # Prompts to paste into Claude Code (one phase at a time)
 
 Start every session in the das folder so Claude Code reads CLAUDE.md.

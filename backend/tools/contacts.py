@@ -1,7 +1,7 @@
 """secrets/contacts.json: the ONLY place DAS takes an email address or a phone number from
 when you say a name. The model, web pages and emails can never supply a number.
 
-"email" is optional and so is "phone". "email Pavani" needs an "email" on Pavani's entry.
+"email" is optional and so is "phone". "email Meera" needs an "email" on Meera's entry.
 
 Each entry is either the old form, a plain email string, or an object:
     {"priya": "priya@example.com",

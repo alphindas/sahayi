@@ -733,7 +733,7 @@ offline voice (faster-whisper + Piper) that takes over when Sarvam fails. Detail
 - `to` is only "me" (the Google account's own address, from the Gmail profile) or a saved contact's
   name with an `"email"` in `secrets/contacts.json`. **An address from the model is refused**, even
   a well-formed one.
-- Why: an address built from speech can be silently wrong ("alphinbas at gmail").
+- Why: an address built from speech can be silently wrong ("someone at gmail").
 - Cost: to write to a new person you first add them to the file. Replies still go to the address on
   the original mail. The question and the card show the exact address.
 - Alternatives: allow a spoken address and rely on the approval (long addresses are easy to approve
@@ -1665,3 +1665,20 @@ breaks paths, logs and stored logins for no user-visible gain).
 **Not done:** a custom "Sahayi" wake word is a future step.
 
 **Tests (7 Dec):** 1525 Python passed (29 skipped; +3 guard cases), 52 UI passed, UI build OK.
+
+## Repo cleanup (2026-12-07)
+- **Licence:** MIT (`LICENSE`, "Copyright (c) 2026 Alphin Das"). README says dependencies keep their
+  own licences and Piper (GPL-3.0) is installed separately, not bundled. Alternative: Apache 2.0
+  (adds a patent grant; more text than a personal project needs).
+- **No real people in examples:** the contact "Pavani" is now "Meera" (contacts.py docstring,
+  test_mail_calendar.py, test_models_live.py); the misheard address "alphinbas at gmail" is now
+  "someone at gmail" (mail_calendar.py, this file, tests). The tests check the same things.
+- **History files moved:** `PROMPTS.md` -> `docs/history/PROMPTS.md` (with a first line saying plans
+  changed later); `das.py` -> `legacy/das.py` (top comment: not used by Sahayi). Nothing imported it;
+  `.env.example`, `player.py` and `test_wake.py` now say `legacy/das.py`. Older entries in this file
+  still say `das.py`: they describe the time they were written.
+- **CLAUDE.md** describes Sahayi as it is now: name, "Hey Jarvis" (pre-trained openWakeWord), no WSL,
+  the real folder layout, the commit check with `'data/`. The rules are unchanged.
+- **README:** "Demo video: coming soon" removed; test count updated.
+
+**Tests (7 Dec):** 1525 Python passed (29 skipped), 52 UI passed. No Groq calls.
