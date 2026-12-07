@@ -11,7 +11,7 @@ export const EXIT_CONFIG = 4
 // Wait before restart number 1, 2, 3...: 2, 4, 8, 16, then 30 seconds. In the first minute that
 // is at most four or five tries, then one every 30 seconds.
 export const BACKOFF_MS = [2000, 4000, 8000, 16000, 30000]
-export const MAX_QUICK_CRASHES = 8 // in a row. After that: stop and wait for "Restart DAS".
+export const MAX_QUICK_CRASHES = 8 // in a row. After that: stop and wait for "Restart Sahayi".
 export const HEALTHY_AFTER_MS = 60000 // a backend that ran this long was healthy: forget old crashes
 
 export function backoffMs(crashesInARow) {
@@ -31,14 +31,14 @@ export function decideAfterExit({ code, ranMs, crashesBefore, tail = [] }) {
     return {
       action: 'use-existing',
       crashesInARow: 0,
-      message: 'Another DAS is already running. This window is using that one.'
+      message: 'Another Sahayi is already running. This window is using that one.'
     }
   }
   if (code === EXIT_CONFIG) {
     return {
       action: 'wait-for-config',
       crashesInARow: 0,
-      message: reasonFromTail(tail) || "DAS can't start: a setting is missing. See logs\\backend.log."
+      message: reasonFromTail(tail) || "Sahayi can't start: a setting is missing. See logs\\backend.log."
     }
   }
 
@@ -47,7 +47,7 @@ export function decideAfterExit({ code, ranMs, crashesBefore, tail = [] }) {
     return {
       action: 'give-up',
       crashesInARow,
-      message: 'DAS keeps stopping. Choose "Restart DAS" in the tray menu. Details: logs\\backend.log.'
+      message: 'Sahayi keeps stopping. Choose "Restart Sahayi" in the tray menu. Details: logs\\backend.log.'
     }
   }
   const delayMs = backoffMs(crashesInARow)
@@ -55,7 +55,7 @@ export function decideAfterExit({ code, ranMs, crashesBefore, tail = [] }) {
     action: 'restart',
     crashesInARow,
     delayMs,
-    message: `DAS stopped. Restarting in ${Math.round(delayMs / 1000)} s…`
+    message: `Sahayi stopped. Restarting in ${Math.round(delayMs / 1000)} s…`
   }
 }
 
@@ -63,7 +63,7 @@ export function decideAfterExit({ code, ranMs, crashesBefore, tail = [] }) {
 export function reasonFromTail(tail) {
   for (let i = tail.length - 1; i >= 0; i--) {
     const found = /Cannot start:\s*(.+)$/.exec(tail[i])
-    if (found) return `DAS can't start: ${found[1].replace(/\.$/, '')}.`
+    if (found) return `Sahayi can't start: ${found[1].replace(/\.$/, '')}.`
   }
   return null
 }

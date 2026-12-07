@@ -271,7 +271,7 @@ function createWindow() {
     frame: false,
     show: false,
     backgroundColor: '#05070d',
-    title: 'DAS',
+    title: 'Sahayi',
     icon: createDasIcon(),
     alwaysOnTop,
     webPreferences: {
@@ -323,18 +323,18 @@ const STATUS_LABELS = {
   waiting: 'Stopped, restarting…',
   failed: 'Stopped (see message)',
   config: "Can't start (see message)",
-  external: 'Using the DAS that is already running',
+  external: 'Using the Sahayi that is already running',
   stopped: 'Not running'
 }
 
 function refreshTrayMenu() {
   if (!tray) return
   const menu = Menu.buildFromTemplate([
-    { label: mainWindow?.isVisible() ? 'Hide DAS' : 'Show DAS', click: toggleWindow },
+    { label: mainWindow?.isVisible() ? 'Hide Sahayi' : 'Show Sahayi', click: toggleWindow },
     ...(runBackend
       ? [
           { label: `Backend: ${STATUS_LABELS[backendStatus.state] ?? backendStatus.state}`, enabled: false },
-          { label: 'Restart DAS', click: () => backend?.restart() },
+          { label: 'Restart Sahayi', click: () => backend?.restart() },
         ]
       : []),
     // Works with no internet: the way back after "turn off Wi-Fi".
@@ -353,7 +353,7 @@ function refreshTrayMenu() {
       click: (item) => changeSetting('alwaysOnTop', item.checked)
     },
     {
-      label: 'Pop up when DAS wakes',
+      label: 'Pop up when Sahayi wakes',
       type: 'checkbox',
       checked: showOnWake,
       click: (item) => changeSetting('showOnWake', item.checked)
@@ -371,12 +371,12 @@ function refreshTrayMenu() {
   ])
   tray.setContextMenu(menu)
   const detail = backendStatus.message ? ` - ${backendStatus.message}` : ''
-  tray.setToolTip(runBackend ? `DAS: ${STATUS_LABELS[backendStatus.state] ?? ''}${detail}`.slice(0, 120) : 'DAS')
+  tray.setToolTip(runBackend ? `Sahayi: ${STATUS_LABELS[backendStatus.state] ?? ''}${detail}`.slice(0, 120) : 'Sahayi')
 }
 
 function createTray() {
   tray = new Tray(createDasIcon())
-  tray.setToolTip('DAS')
+  tray.setToolTip('Sahayi')
   tray.on('click', toggleWindow)
   tray.on('balloon-click', showWindow) // a reminder or alarm notification was clicked
   refreshTrayMenu()
@@ -390,7 +390,7 @@ function onBackendStatus(status) {
   mainWindow?.webContents.send('backend:status', status)
   // Say it clearly when DAS cannot start: a tray balloon (Windows shows it near the clock).
   if (status.state === 'config' || status.state === 'failed') {
-    tray?.displayBalloon({ iconType: 'error', title: "DAS can't start", content: status.message.slice(0, 250) })
+    tray?.displayBalloon({ iconType: 'error', title: "Sahayi can't start", content: status.message.slice(0, 250) })
   }
 }
 

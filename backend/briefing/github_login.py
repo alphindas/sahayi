@@ -22,7 +22,7 @@ def store(token):
     scopes = scopes_of(response)
     if scopes != {SCOPE}:
         has = ", ".join(sorted(scopes)) or "no classic scopes (is it a fine-grained token?)"
-        raise github.GitHubError(f"This token has: {has}. DAS only accepts a classic token with just "
+        raise github.GitHubError(f"This token has: {has}. Sahayi only accepts a classic token with just "
                                  f"'{SCOPE}'. Make a new one and delete this one on GitHub.")
     github.save_token(token)
     ends = github.expiry_date(response)

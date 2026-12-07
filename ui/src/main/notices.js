@@ -10,7 +10,7 @@ const TITLES = { alarm: 'Alarm', timer: 'Timer', reminder: 'Reminder' }
 export function balloonForAlert(alert) {
   if (!alert || typeof alert.text !== 'string' || !(alert.kind in TITLES)) return null
   return {
-    title: `DAS: ${TITLES[alert.kind]}`,
+    title: `Sahayi: ${TITLES[alert.kind]}`,
     content: alert.text.slice(0, MAX_TEXT) || TITLES[alert.kind]
   }
 }
@@ -25,7 +25,7 @@ export function balloonForMissed(items, seen) {
   if (fresh.length === 0) return null
   fresh.forEach((item) => seen.add(`${item.id} ${item.text}`))
   return {
-    title: 'DAS: you missed',
+    title: 'Sahayi: you missed',
     content: valid.map((item) => item.text).join('\n').slice(0, MAX_TEXT)
   }
 }

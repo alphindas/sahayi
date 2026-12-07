@@ -131,7 +131,7 @@ TOOLS = [
     ),
     Tool(
         name="recall", group="memory", risk="read", icon="pc", func=recall, private=True,
-        description=("List what DAS has remembered about the user. Call it for 'what do you know or remember "
+        description=("List what Sahayi has remembered about the user. Call it for 'what do you know or remember "
                      "about me', in any language; never answer that from the system prompt. about: the subject; "
                      "leave it out for everything."),
         parameters={"type": "object", "properties": {"about": {"type": "string", "maxLength": 100}}},

@@ -66,7 +66,7 @@ class ProcessTree:
               and kernel.AssignProcessToJobObject(self._handle, int(process._handle)))
         if not ok and process.poll() is None:
             process.kill()
-            raise ToolError("Windows would not let DAS control the process, so nothing was started.")
+            raise ToolError("Windows would not let Sahayi control the process, so nothing was started.")
 
     def kill(self):
         with self._lock:
@@ -217,7 +217,7 @@ class Manager:
     def shutdown(self):
         """DAS is closing."""
         if self.cancel() is not None:
-            print("[DAS] The coding job was stopped because DAS is closing.")
+            print("[DAS] The coding job was stopped because Sahayi is closing.")
 
 
 manager = Manager()

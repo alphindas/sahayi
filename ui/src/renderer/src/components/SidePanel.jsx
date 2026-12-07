@@ -96,7 +96,7 @@ export default function SidePanel({ ui, liveRef, onAnswer, onChoose, onClose }) 
         <Section title="Conversation" empty="Nothing said yet.">
           {history.map((entry) => (
             <li key={entry.key} className="history-row">
-              <span className="caption-name">{entry.who === 'user' ? 'You' : 'DAS'}</span>
+              <span className="caption-name">{entry.who === 'user' ? 'You' : 'Sahayi'}</span>
               <p lang={entry.lang}>{entry.text}</p>
             </li>
           ))}

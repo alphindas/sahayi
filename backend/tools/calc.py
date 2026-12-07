@@ -30,7 +30,7 @@ MAX_EXPONENT = 100
 MAX_RESULT = 10 ** 100
 _OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
               ast.Div: operator.truediv, ast.Mod: operator.mod, ast.Pow: operator.pow}
-_NOT_A_SUM = ("That is not a sum DAS can work out. Use numbers with + - * / ** % ( ) and sqrt() "
+_NOT_A_SUM = ("That is not a sum Sahayi can work out. Use numbers with + - * / ** % ( ) and sqrt() "
               "only. A percentage is written x*18/100.")
 
 # "2.5 lakh" and "1 crore 20 lakh" are how amounts are said here.
@@ -259,7 +259,7 @@ def _money(amount, source, target, ctx=None):
     line = f"{tidy(amount)} {source} = {tidy(round(result, 2))} {target}"
     if ctx is not None and ctx.say_after is not None:
         ctx.say_after(rate_date_line(table["updated"], offline, ctx.lang))
-        return f"{line}. DAS itself says the date of the rate after your answer, so do not mention it."
+        return f"{line}. Sahayi itself says the date of the rate after your answer, so do not mention it."
     # Nobody to say it (tests): the date goes into the result.
     return f"{line}. {rate_date_line(table['updated'], offline, 'en-IN')}"
 
@@ -280,7 +280,7 @@ def convert(value, from_unit, to_unit, ctx=None):
     money_from, money_to = _currency(from_unit), _currency(to_unit)
     if money_from and money_to:
         return _money(amount, money_from, money_to, ctx)
-    raise ToolError(f"DAS cannot convert {from_unit} to {to_unit}.")
+    raise ToolError(f"Sahayi cannot convert {from_unit} to {to_unit}.")
 
 
 TOOLS = [

@@ -135,7 +135,7 @@ test('a crash restarts after a growing pause and shows the error', () => {
   assert.equal(t.spawned.length, 3)
 })
 
-test('after 8 quick crashes it gives up; Restart DAS starts fresh', async () => {
+test('after 8 quick crashes it gives up; Restart Sahayi starts fresh', async () => {
   const t = setup()
   t.backend.start()
   for (let i = 0; i < 8; i++) {
@@ -145,7 +145,7 @@ test('after 8 quick crashes it gives up; Restart DAS starts fresh', async () => 
   }
   t.children.at(-1).die(1)
   assert.equal(t.lastState(), 'failed')
-  assert.match(t.statuses.at(-1).message, /Restart DAS/)
+  assert.match(t.statuses.at(-1).message, /Restart Sahayi/)
   const before = t.spawned.length
   await t.backend.restart()
   assert.equal(t.spawned.length, before + 1)
@@ -167,11 +167,11 @@ test('missing .env (exit 4): shows the reason and does NOT restart', () => {
   t.backend.start()
   t.children[0].die(4, '[DAS] Cannot start: GROQ_API_KEY is missing in .env.\n')
   assert.equal(t.lastState(), 'config')
-  assert.equal(t.statuses.at(-1).message, "DAS can't start: GROQ_API_KEY is missing in .env.")
+  assert.equal(t.statuses.at(-1).message, "Sahayi can't start: GROQ_API_KEY is missing in .env.")
   assert.equal(t.timers.filter((x) => x.live && x.ms >= 2000).length, 0) // no restart scheduled
 })
 
-test('port taken (exit 3): another DAS is running, use it, no restart', () => {
+test('port taken (exit 3): another Sahayi is running, use it, no restart', () => {
   const t = setup()
   t.backend.start()
   t.children[0].die(3, '[DAS] Cannot start: Port 8765 is already in use.\n')

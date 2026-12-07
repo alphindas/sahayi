@@ -15,7 +15,7 @@ from backend.tools.executor import Executor
 EVERYDAY = ["set_timer", "set_reminder", "set_alarm", "list_reminders", "cancel_reminder", "stopwatch",
             "add_note", "list_notes", "complete_todo", "delete_note", "weather", "close_app", "system_info"]
 
-PINNED = {"small": "19a7a7141daaac03", "big": "058ff892cd6984bf"}
+PINNED = {"small": "ab3bf0db2ec03455", "big": "a73732ff33ea70aa"}
 
 
 def as_bytes(route):

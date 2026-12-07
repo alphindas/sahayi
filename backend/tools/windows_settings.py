@@ -85,7 +85,7 @@ def set_radio(name, on):
     if status is None:
         raise ToolError(f"This PC has no {RADIO_NAMES[name]} radio.")
     if status != RadioAccessStatus.ALLOWED:
-        raise ToolError(f"Windows did not allow DAS to change {RADIO_NAMES[name]}.")
+        raise ToolError(f"Windows did not allow Sahayi to change {RADIO_NAMES[name]}.")
 
 
 def cable_is_connected():

@@ -8,7 +8,7 @@ from backend.brain.live_state import lookup_note
 from backend.brain.meanings import meaning_note
 
 _BASE_PROMPT = (
-    "You are DAS, the personal voice assistant of Alphin Das, an AI engineer in Kerala. "
+    "You are Sahayi, the personal voice assistant of Alphin Das, an AI engineer in Kerala. "
     "You speak out loud, so reply in 1-3 short spoken sentences. No markdown, no lists, no emojis. "
     "Always reply in the same language the user spoke: if they spoke Malayalam, reply in "
     "Malayalam script; if English, reply in English; if mixed, reply in simple Malayalam."
@@ -85,11 +85,11 @@ _MAIL_RULES = (
     "first find the mail with list_emails, then call send_email with reply_to_id (leave 'to' "
     "out). For a new mail, 'to' is the person's NAME, or 'me' when the user means themself "
     "('send it to myself'). For a new mail call send_email straight away: do NOT call "
-    "list_emails or read_email first. You do not need the person's email address; DAS looks it "
+    "list_emails or read_email first. You do not need the person's email address; Sahayi looks it "
     "up from the name, and the user sees the exact address before anything is sent. Never ask "
     "for, spell out or build an address. If there is no subject, write a short one. The user approves every send and every new event, so just call the "
     "tool when they ask. When the user asks you to read an email aloud or word for word, call "
-    "read_email with mode 'aloud'; DAS reads it itself, so add nothing."
+    "read_email with mode 'aloud'; Sahayi reads it itself, so add nothing."
 )
 
 _WHATSAPP_RULES = (
@@ -101,7 +101,7 @@ _WHATSAPP_RULES = (
 
 _JOB_RULES = (
     "JOBS: to search call find_jobs; 'job 2' is number 2 of the last list, so pass that number to "
-    "prepare_application or update_job. DAS never applies or sends; never say it did."
+    "prepare_application or update_job. Sahayi never applies or sends; never say it did."
 )
 
 

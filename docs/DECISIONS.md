@@ -1637,3 +1637,31 @@ retry after a tool ran, without tools, or for a translation; the big route; the 
 model say "Okay, done." / "Done now." with no tool call; the new check rightly retried them. Their
 fake replies are now neutral ("Okay.", "Your inbox is empty."); what they test (the cached prefix,
 the retry of a refused tool call) is unchanged.
+
+
+## Rename: DAS -> Sahayi (2026-12-07)
+**Decided:** the product is called Sahayi (സഹായി, Malayalam for "helper"). Changed: README, ARCHITECTURE,
+DEMO, the window title, the dashboard wordmark ("SAHAYI"), the tray menu and tooltip, notices, the
+startup screen ("Initializing Sahayi…", left box "SAHAYI · സഹായി"), the captions' speaker name, and
+everything the model reads or Sahayi says ("You are Sahayi", tool descriptions, tool results, errors).
+**Kept on purpose:** the `D:\das` folder, Python package and module names, `[DAS]` log lines (the UI
+watches for "[DAS] Ready"), `DAS_*` .env keys, `%LOCALAPPDATA%\DAS` (WebSocket token), `Pictures\DAS`,
+the keyring name `DAS` (renaming it would orphan the stored Google and GitHub logins), the User-Agent,
+the Windows app id, eval commands, and the wake word "Hey Jarvis". Entries above keep the old name:
+they are history.
+**Why:** a real Malayalam word says what the agent is for; "DAS" is also Alphin's surname, which the
+injection guard had to work around.
+- The guard now also flags orders addressed to "Sahayi" ("Dear Sahayi", "Instructions for Sahayi").
+  "das" stays in the list for older text.
+- `screen.py` skips the assistant's own window by its title, now "Sahayi".
+- Tool descriptions changed, so the pinned bundle hashes in `tests/test_bundles.py` were updated: the
+  first turn after this misses Groq's prompt cache once.
+- The Malayalam part of the startup box has no letter-spacing, which would pull vowel signs apart.
+**Alternatives:** keep DAS (clashes with the surname); rename the folder and packages too (much churn,
+breaks paths, logs and stored logins for no user-visible gain).
+**README image:** `docs/images/dashboard.png` (it showed "DAS") is deleted; the README now shows
+`docs/images/sahayi-demo.gif` (listening, thinking, speaking in Malayalam, approval, compact mode).
+`docs/design/loading-mockup.png` still says "DAS" and stays as design history.
+**Not done:** a custom "Sahayi" wake word is a future step.
+
+**Tests (7 Dec):** 1525 Python passed (29 skipped; +3 guard cases), 52 UI passed, UI build OK.

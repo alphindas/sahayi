@@ -30,17 +30,17 @@ test('a startup message is checked: odd values do not get through', () => {
 })
 
 test('a backend that cannot start shows a red core step and the reason', () => {
-  const backend = { state: 'config', message: "DAS can't start: GROQ_API_KEY is missing in .env." }
+  const backend = { state: 'config', message: "Sahayi can't start: GROQ_API_KEY is missing in .env." }
   const view = loadingView(null, backend, 'offline')
   assert.equal(view.problem, true)
-  assert.equal(view.title, 'DAS could not start')
+  assert.equal(view.title, 'Sahayi could not start')
   assert.equal(view.subtitle, backend.message)
   assert.equal(view.steps[0].status, 'failed')
 })
 
 test('after an essential step failed, that step stays red while the app restarts', () => {
   const view = loadingView(startup({ wake: 'failed' }), { state: 'waiting', message: 'Restarting in 4 s…' }, 'offline')
-  assert.equal(view.title, 'DAS stopped')
+  assert.equal(view.title, 'Sahayi stopped')
   assert.equal(view.steps.find((s) => s.id === 'wake').status, 'failed')
   assert.equal(view.steps.find((s) => s.id === 'core').status, 'ok')
 })

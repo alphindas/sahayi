@@ -39,10 +39,10 @@ test('a crash restarts the backend with a growing pause', () => {
   assert.match(decideAfterExit({ code: 1, ranMs: 3000, crashesBefore: 0 }).message, /Restarting in 2 s/)
 })
 
-test('after too many quick crashes it gives up and waits for "Restart DAS"', () => {
+test('after too many quick crashes it gives up and waits for "Restart Sahayi"', () => {
   const d = decideAfterExit({ code: 1, ranMs: 1000, crashesBefore: MAX_QUICK_CRASHES })
   assert.equal(d.action, 'give-up')
-  assert.match(d.message, /Restart DAS/)
+  assert.match(d.message, /Restart Sahayi/)
   assert.equal(d.delayMs, undefined)
 })
 
@@ -52,7 +52,7 @@ test('a backend that ran for a minute was healthy: old crashes are forgotten', (
   assert.equal(d.crashesInARow, 1)
 })
 
-test('exit code 3 means another DAS is running: use it, do not restart', () => {
+test('exit code 3 means another Sahayi is running: use it, do not restart', () => {
   const d = decideAfterExit({ code: 3, ranMs: 500, crashesBefore: 2 })
   assert.equal(d.action, 'use-existing')
   assert.equal(d.crashesInARow, 0)
@@ -65,7 +65,7 @@ test('exit code 4 shows the reason and does not restart', () => {
   ]
   const d = decideAfterExit({ code: 4, ranMs: 400, crashesBefore: 0, tail })
   assert.equal(d.action, 'wait-for-config')
-  assert.match(d.message, /^DAS can't start: the file D:\\das\\\.env does not exist/)
+  assert.match(d.message, /^Sahayi can't start: the file D:\\das\\\.env does not exist/)
   assert.match(d.message, /GROQ_API_KEY is missing in \.env\.$/)
 })
 
@@ -75,7 +75,7 @@ test('exit code 4 without a reason still says something useful', () => {
 })
 
 test('reasonFromTail finds the newest reason', () => {
-  assert.equal(reasonFromTail(['x', '[DAS] Cannot start: old.', '[DAS] Cannot start: new.']), "DAS can't start: new.")
+  assert.equal(reasonFromTail(['x', '[DAS] Cannot start: old.', '[DAS] Cannot start: new.']), "Sahayi can't start: new.")
   assert.equal(reasonFromTail(['nothing here']), null)
 })
 

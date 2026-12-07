@@ -165,7 +165,7 @@ def login():
     # prompt="consent" + offline: make sure Google gives us a refresh token.
     creds = flow.run_local_server(port=0, access_type="offline", prompt="consent",
                                   authorization_prompt_message="Opening your browser to sign in to Google...",
-                                  success_message="DAS is connected. You can close this tab.")
+                                  success_message="Sahayi is connected. You can close this tab.")
     if not creds.refresh_token:
         raise SystemExit("[DAS] Google did not give a refresh token. Remove DAS at "
                          "myaccount.google.com/permissions and try again.")

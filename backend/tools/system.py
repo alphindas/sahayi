@@ -96,7 +96,7 @@ def app_windows(app):
 def close_app(app):
     label = APP_LABELS[app]
     if app == "explorer":
-        raise ToolError("DAS does not close File Explorer, because that would take the taskbar with it.")
+        raise ToolError("Sahayi does not close File Explorer, because that would take the taskbar with it.")
     windows = app_windows(app)
     if not windows:
         return f"{label} has no open window."

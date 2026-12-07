@@ -167,9 +167,9 @@ def check_path(raw):
     except (OSError, RuntimeError):
         raise ToolError("That path does not exist.") from None
     if not any(real == root or root in real.parents for root in allowed_roots()):
-        raise ToolError("That location is outside the folders DAS may open.")
+        raise ToolError("That location is outside the folders Sahayi may open.")
     if real.is_file() and real.suffix.lower() in BLOCKED_EXTENSIONS:
-        raise ToolError(f"DAS never opens {real.suffix} files (programs and scripts).")
+        raise ToolError(f"Sahayi never opens {real.suffix} files (programs and scripts).")
     return real
 
 

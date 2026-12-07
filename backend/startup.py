@@ -29,7 +29,7 @@ from backend.tools import google_auth
 
 # (id, label, essential), in the order they are shown.
 STEPS = (
-    ("core", "Starting DAS core", True),
+    ("core", "Starting Sahayi core", True),
     ("network", "Network", False),
     ("wake", "Wake word model", True),
     ("speech", "Speech (mic, speaker, VAD)", True),

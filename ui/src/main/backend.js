@@ -65,7 +65,7 @@ export class BackendProcess {
     clearTimeoutSafe(this, 'restartTimer')
 
     if (!existsSync(this.pythonPath)) {
-      this.setStatus('config', `DAS can't start: Python was not found at ${this.pythonPath}. ` +
+      this.setStatus('config', `Sahayi can't start: Python was not found at ${this.pythonPath}. ` +
         'Create the environment first (python -m venv .venv, then pip install -r requirements.txt).')
       return
     }
@@ -73,7 +73,7 @@ export class BackendProcess {
     this.tail = []
     this.startedAt = this.now()
     this.log(`starting (attempt after ${this.crashesInARow} crash(es) in a row)`)
-    this.setStatus('starting', 'DAS is starting…')
+    this.setStatus('starting', 'Sahayi is starting…')
 
     let child
     try {
@@ -92,7 +92,7 @@ export class BackendProcess {
         }
       })
     } catch (error) {
-      this.setStatus('config', `DAS can't start: ${error.message}`)
+      this.setStatus('config', `Sahayi can't start: ${error.message}`)
       return
     }
     this.child = child
@@ -114,7 +114,7 @@ export class BackendProcess {
       if (this.child !== child) return
       this.child = null
       this.log(`could not start: ${error.message}`)
-      this.setStatus('config', `DAS can't start: ${error.message}`)
+      this.setStatus('config', `Sahayi can't start: ${error.message}`)
       this.releaseWaiters()
     })
 

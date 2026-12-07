@@ -230,7 +230,7 @@ export default function App() {
   if (ui.alert && orbState !== 'error' && orbState !== 'approval') orbState = 'alarm'
   const errorMessage = backendDown ? backend.message : ui.errorMessage
 
-  // Tell the main process the orb state, so "Pop up when DAS wakes" can show the window.
+  // Tell the main process the orb state, so "Pop up when Sahayi wakes" can show the window.
   useEffect(() => {
     if (!demo && status === 'online') window.das.reportOrbState(ui.orbState)
   }, [demo, status, ui.orbState])
@@ -251,8 +251,8 @@ export default function App() {
 
   let note = STATUS_NOTES[status] ?? ''
   if (status !== 'online' && status !== 'demo') {
-    if (backend.state === 'starting') note = 'DAS is starting…'
-    else if (backend.state === 'external') note = 'Using the DAS that is already running.'
+    if (backend.state === 'starting') note = 'Sahayi is starting…'
+    else if (backend.state === 'external') note = 'Using the Sahayi that is already running.'
   }
   if (status === 'demo') {
     note = demoPaused ? 'Demo paused · Space resumes · 1–9 jump' : 'Demo · 1–9 jump · Space pauses'

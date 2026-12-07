@@ -186,7 +186,7 @@ def read_email(email_id, mode="summary", ctx=None):
         return _read_aloud(headers, body, attachments, secret, ctx)
     if secret:
         return (f"From: {_header(headers, 'From')}\n\nThis email looks like it contains a security "
-                "code, so DAS does not read it aloud. Its subject and text are withheld.")
+                "code, so Sahayi does not read it aloud. Its subject and text are withheld.")
     lines = [f"From: {_header(headers, 'From')}"]
     if _header(headers, "Reply-To"):
         lines.append(f"Reply-To: {_header(headers, 'Reply-To')}")
@@ -446,7 +446,7 @@ TOOLS = [
         name="read_email", group="mail", risk="read", icon="mail", func=read_email, private=True,
         wants_ctx=True,
         description=("Read one email in full. The id comes from list_emails. mode 'aloud' when the user "
-                     "wants it read to them word for word: DAS then speaks it itself."),
+                     "wants it read to them word for word: Sahayi then speaks it itself."),
         parameters={"type": "object", "properties": {
             "email_id": {"type": "string", "maxLength": 64},
             "mode": {"type": "string", "enum": ["summary", "aloud"]}}, "required": ["email_id"]},
@@ -460,7 +460,7 @@ TOOLS = [
                      "from the original mail. For a new mail give 'to' and a subject, and call this at once without "
                      "searching the inbox first. 'to' is a saved contact's "
                      "NAME in English letters, or 'me' for the user themself; never an email address: "
-                     "DAS looks it up. Write the subject and body yourself, in the user's voice."),
+                     "Sahayi looks it up. Write the subject and body yourself, in the user's voice."),
         parameters={"type": "object", "properties": {
             "to": {"type": "string", "maxLength": 200},
             "subject": {"type": "string", "maxLength": MAX_SUBJECT_CHARS},

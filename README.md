@@ -1,8 +1,11 @@
-# DAS - Personal Voice AI Agent
+# Sahayi - Personal Voice AI Agent
+Sahayi (സഹായി) is Malayalam for "helper".
 A voice assistant for one Windows PC that understands English and Malayalam, does real work with
 tools, asks before anything leaves the PC, and answers aloud.
 
-![The DAS dashboard while it speaks a Malayalam reply](docs/images/dashboard.png)
+Wake word: 'Hey Jarvis' (a custom 'Sahayi' wake word is a future step).
+
+![Sahayi: listening, thinking, speaking in Malayalam, asking for approval, compact mode](docs/images/sahayi-demo.gif)
 
 **Demo video: coming soon.**
 
@@ -10,8 +13,8 @@ tools, asks before anything leaves the PC, and answers aloud.
 - Why it is built this way: [docs/DECISIONS.md](docs/DECISIONS.md)
 - 60-second demo script: [docs/DEMO.md](docs/DEMO.md)
 
-## What DAS does
-Say the wake word, then speak in English, Malayalam, or a mix of the two. DAS replies in the
+## What Sahayi does
+Say the wake word, then speak in English, Malayalam, or a mix of the two. Sahayi replies in the
 language you used.
 
 | Ability | English example | Malayalam example |
@@ -28,7 +31,7 @@ language you used.
 | Coding jobs in your own projects | "Ask Claude Code to run the tests" | |
 | Find files, summarize what is on screen | "Find my electricity bill" | എന്റെ ഇലക്ട്രിസിറ്റി ബിൽ ഫയൽ കണ്ടുപിടിക്കൂ |
 
-You can also type to DAS, interrupt it while it talks, and keep talking without the wake word
+You can also type to Sahayi, interrupt it while it talks, and keep talking without the wake word
 for a follow-up.
 
 ## Results
@@ -87,7 +90,7 @@ flowchart LR
 - **Router** (`backend/brain/router.py`): word rules send chit-chat and one simple command to the small
   model, and mail, calendar, messages, several steps and translations to the big one. The small model's
   first reply is held back and checked before anything is said or run; a bad one goes to the big model.
-- **Streaming:** each sentence is spoken as soon as it is complete. You can interrupt DAS while it talks.
+- **Streaming:** each sentence is spoken as soon as it is complete. You can interrupt Sahayi while it talks.
 - **Fallbacks:** when a Groq model's daily limit is used up, the next model is tried. When Sarvam fails,
   the offline voice (faster-whisper, Piper) takes over.
 
@@ -127,8 +130,8 @@ addresses, and the Google client gave up after the first one and never tried IPv
 `socket.getaddrinfo` once so IPv4 addresses come first; nothing is removed, so an IPv6-only network still
 works (`backend/net.py`). First token on the first turn: 10.9 s -> 0.67 s.
 
-**The startup hang.** Started by the desktop app, DAS printed "UI server" and never "Ready". The app keeps
-DAS's stdin open as a life line, and `git`, run by a project check just before "Ready", inherited that
+**The startup hang.** Started by the desktop app, Sahayi printed "UI server" and never "Ready". The app keeps
+Sahayi's stdin open as a life line, and `git`, run by a project check just before "Ready", inherited that
 pipe. The 20 s timeout killed only Git's `git.exe` wrapper; the real git kept the output pipe open, so
 Python waited for ever. It began the day the first project was added to the Claude Code list. The fix
 moves the pipe to a private handle that no child can inherit and points stdin at NUL; child processes now
@@ -143,8 +146,8 @@ the time from the tool result, and an alarm without AM or PM asks "morning or ev
 
 ## Honest limits
 - **Windows only.** Built and tested on one Windows 11 PC for one user; not packaged for others.
-- **Alarms and reminders ring only while the PC is awake** and DAS is running. One found more than
-  2 minutes late is never rung late; DAS says "you missed..." the next time you talk to it.
+- **Alarms and reminders ring only while the PC is awake** and Sahayi is running. One found more than
+  2 minutes late is never rung late; Sahayi says "you missed..." the next time you talk to it.
 - **The offline voice understands English only**, and takes about 10 s per command on this laptop.
   Without internet the model cannot answer at all, because it runs on Groq.
 - **The speech numbers come from one speaker** with one microphone: 40 sentences in all, 27 words in the
@@ -152,11 +155,10 @@ the time from the tool result, and an alarm without AM or PM asks "morning or ev
 - **Tool choice is n = 2 runs**, on typed text, with tools not run. The "claimed but didn't act" check uses
   word lists, so it can miss new phrasings, and it cannot catch a correct answer given without the tool
   (the 6 Dec miss).
-- The wake word is the stock "Hey Jarvis"; a custom "Hey DAS" model is not trained.
 - The injection warning matches known wording and can be fooled; the approval gate is the real
   protection, and it depends on you reading the question.
 - A Claude Code job at level "run" is not a sandbox: tests execute the project's code.
-- Free tiers: when Groq's daily limits are used up, DAS uses a weaker model or stops. The Google login is
+- Free tiers: when Groq's daily limits are used up, Sahayi uses a weaker model or stops. The Google login is
   in testing mode and must be repeated about weekly.
 
 ## Setup
@@ -170,7 +172,7 @@ copy .env.example .env                                (then fill in the keys bel
 cd ui ; npm install ; npm start                        (the desktop app; it starts the backend)
 ```
 To run without the app: `.venv\Scripts\python -m backend.main` (not both at once: they share port 8765).
-`npm run autostart:on` in `ui` starts DAS hidden in the tray at Windows login.
+`npm run autostart:on` in `ui` starts Sahayi hidden in the tray at Windows login.
 
 **Keys in `.env`** (see `.env.example` for every optional setting):
 
@@ -199,7 +201,7 @@ cd ui ; npm test
   Swaraj, Sachin, 2022; thennal.net). The model is released under Apache 2.0 on the author's page; the
   IMaSC data is CC BY-SA 4.0. The download itself states no licence, so ask the author before any
   commercial use.
-- **Piper** (`piper-tts`) is GPL-3.0-or-later. Fine for personal use; a distributed bundle of DAS with
+- **Piper** (`piper-tts`) is GPL-3.0-or-later. Fine for personal use; a distributed bundle of Sahayi with
   Piper would have to follow the GPL.
 - **English offline voice:** Piper `en_US-ljspeech-medium` (LJ Speech, public domain).
   **Offline speech to text:** faster-whisper `small` (MIT).

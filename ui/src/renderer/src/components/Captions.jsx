@@ -30,7 +30,7 @@ export default function Captions({ history, errorMessage, followUp }) {
   return (
     <section className="captions" ref={boxRef} aria-live="polite">
       {user && <Caption key={user.key} entry={user} name="You" />}
-      {reply && <Caption key={reply.key} entry={reply} name="DAS" />}
+      {reply && <Caption key={reply.key} entry={reply} name="Sahayi" />}
       {errorMessage && <p className="caption-error">{errorMessage}</p>}
       {followUp && <p className="caption-hint">Listening… say “thank you” to finish.</p>}
     </section>

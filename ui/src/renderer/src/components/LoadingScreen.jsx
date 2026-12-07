@@ -42,7 +42,9 @@ export default function LoadingScreen({ view, leaving, reduced, visible }) {
       <section className="loading-box loading-name">
         <BrainArt />
         <div>
-          <strong>DAS</strong>
+          <strong>
+            SAHAYI · <span lang="ml">സഹായി</span>
+          </strong>
           <span>AI ASSISTANT</span>
           <span>{problem ? 'NOT RUNNING' : 'BOOTING…'}</span>
         </div>

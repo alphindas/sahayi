@@ -20,7 +20,7 @@ export default function TextInput({ connected, onSend }) {
   function onKeyDown(event) {
     if (event.key === 'Escape') {
       event.stopPropagation()
-      window.das.close() // closing hides DAS to the tray
+      window.das.close() // closing hides Sahayi to the tray
     } else if (event.key === 'Enter' && event.nativeEvent.isComposing) {
       event.preventDefault() // an input method is still building the word
     }
@@ -33,8 +33,8 @@ export default function TextInput({ connected, onSend }) {
         type="text"
         value={text}
         maxLength={MAX_CHARS}
-        placeholder={connected ? 'Type to DAS…' : 'DAS is not connected'}
-        aria-label="Type to DAS"
+        placeholder={connected ? 'Type to Sahayi…' : 'Sahayi is not connected'}
+        aria-label="Type to Sahayi"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={onKeyDown}
       />

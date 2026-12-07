@@ -1,16 +1,16 @@
 # 60-second demo
 
 ## Before recording
-- Restart DAS, so the side panel holds no earlier conversation. Close mail, WhatsApp and browser tabs.
+- Restart Sahayi, so the side panel holds no earlier conversation. Close mail, WhatsApp and browser tabs.
 - Do not ask for mail, calendar, notes, memories, contacts, jobs or the morning briefing: they would
   put private text on screen. Turn off Windows notifications.
 - Say "good morning" once before recording, so the automatic briefing does not start.
-- Frame only the DAS window (and the app it opens). Check the recording for names and paths.
+- Frame only the Sahayi window (and the app it opens). Check the recording for names and paths.
 
 ## Script
 | Time | You say or do | What shows |
 |---|---|---|
-| 0-6 s | Title card: "DAS: a Malayalam + English voice agent for Windows" | Orb sleeping |
+| 0-6 s | Title card: "Sahayi: a Malayalam + English voice agent for Windows" | Orb sleeping |
 | 6-16 s | "Hey Jarvis" ... "ഇന്ന് എറണാകുളത്തെ weather എങ്ങനെയുണ്ട്" | Wake burst, listening ripples, Malayalam captions, spoken answer |
 | 16-24 s | "10 second timer വെക്കൂ" | Tool stream; the timer rings later in the video |
 | 24-32 s | "Open Calculator", then "What is 18 percent of 250?" | Calculator opens; sum answered |

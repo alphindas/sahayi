@@ -1589,8 +1589,12 @@ svg path {
   white-space: nowrap;
 }
 
+.loading-name strong [lang='ml'] {
+  letter-spacing: 0; /* spacing would pull Malayalam vowel signs apart */
+}
+
 .loading-name strong {
-  font-size: clamp(26px, 3cqw, 42px);
+  font-size: clamp(20px, 2.2cqw, 32px);
   line-height: 1.15;
   text-shadow: 0 0 12px rgba(46, 190, 255, 0.8);
 }

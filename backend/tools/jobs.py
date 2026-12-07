@@ -39,7 +39,7 @@ def find_jobs(ctx):
         ctx.speak(sentence)
     ctx.full_caption = find.screen_text(found)
     ctx.end_reply = True
-    return "DAS told the user the jobs. Say nothing more."
+    return "Sahayi told the user the jobs. Say nothing more."
 
 
 def list_jobs(status="", ctx=None):
@@ -88,7 +88,7 @@ _NUMBER = {"type": "integer", "minimum": 1, "maximum": 50}
 TOOLS = [
     Tool(
         name="find_jobs", group="jobs", risk="read", icon="jobs", func=find_jobs, wants_ctx=True,
-        description="Search for new jobs that fit the user's resume. DAS says the result itself.",
+        description="Search for new jobs that fit the user's resume. Sahayi says the result itself.",
         parameters={"type": "object", "properties": {}},
         describe=lambda a: "Search for jobs",
     ),

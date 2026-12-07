@@ -32,7 +32,7 @@ BLOCKED_TITLE = re.compile(
     r"\b(?:password|passwords|passphrase|sign[ -]?in|log[ -]?in|signin|login|otp|one[ -]time|pin|"
     r"verification code|windows security|credentials?|keepass|bitwarden|1password|lastpass)\b",
     re.IGNORECASE)
-REFUSED = "That window may hold passwords or sign-in details, so DAS does not read it."
+REFUSED = "That window may hold passwords or sign-in details, so Sahayi does not read it."
 SECURITY_CODE = "It looks like a security code, so I won't read it aloud."
 
 
@@ -43,7 +43,7 @@ class Window:
 
 # ---------- which window ----------
 def is_das(window):
-    return window.title.strip() == "DAS" and window.program in ("electron.exe", "das.exe")
+    return window.title.strip() == "Sahayi" and window.program in ("electron.exe", "das.exe")
 
 
 def is_real(hwnd):

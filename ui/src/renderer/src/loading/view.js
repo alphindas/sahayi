@@ -2,7 +2,7 @@
 
 // The same steps as backend/startup.py. Used until the backend has told us its own list.
 export const STEP_LABELS = [
-  ['core', 'Starting DAS core'],
+  ['core', 'Starting Sahayi core'],
   ['network', 'Network'],
   ['wake', 'Wake word model'],
   ['speech', 'Speech (mic, speaker, VAD)'],
@@ -50,13 +50,13 @@ export function loadingView(startup, backend, status) {
     steps = steps.map((step) => (step.id === 'core' ? { ...step, status: 'failed', reason: '' } : step))
   }
 
-  let title = 'Initializing DAS…'
-  let subtitle = 'Please wait while DAS gets ready'
+  let title = 'Initializing Sahayi…'
+  let subtitle = 'Please wait while Sahayi gets ready'
   if (down) {
-    title = backend.state === 'waiting' ? 'DAS stopped' : 'DAS could not start'
+    title = backend.state === 'waiting' ? 'Sahayi stopped' : 'Sahayi could not start'
     subtitle = backend.message
   } else if (startup?.done) {
-    title = 'DAS is ready'
+    title = 'Sahayi is ready'
     subtitle = ''
   } else {
     // Something DAS cannot do without went wrong (the mic, most likely): say what.

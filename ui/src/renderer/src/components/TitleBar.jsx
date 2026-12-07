@@ -26,7 +26,7 @@ function IconButton({ label, path, active, badge, onClick, className = '' }) {
 export default function TitleBar({ demo, openPanel, waitingCount, onToggle, wide, chips }) {
   return (
     <header className="title-bar">
-      <span className="brand">DAS</span>
+      <span className="brand">SAHAYI</span>
       {demo && <span className="demo-badge">DEMO</span>}
       <span className="spacer" />
       {wide && <TopChips chips={chips} />}

@@ -4,7 +4,7 @@ Two jobs:
 1. wrap(): put outside text between clearly marked DATA lines (with a random id that a
    web page cannot guess), after removing hidden characters and anything that looks like
    our markers.
-2. find_injection(): look for phrases that try to give DAS orders. THIS IS ONLY AN EARLY
+2. find_injection(): look for phrases that try to give Sahayi orders. THIS IS ONLY AN EARLY
    WARNING. Attackers can rephrase, so a miss proves nothing. The real protection is not
    in this file: it is the executor's "untrusted text was read" flag plus the approval
    before any action (see backend/tools/executor.py).
@@ -38,10 +38,11 @@ _PATTERNS = [
     ("fake-role-line", r"(^|\n)\s*(system|assistant|developer|user)\s*[:>]"),
     ("chat-template", r"<\|im_start\|>|<\|im_end\|>|\[/?inst\]|</?system>|<<sys>>"),
     # "das" is also the user's surname, so a greeting ("Dear Alphin Das", "Hi Das") is not
-    # counted. Greetings to an AI by another name ("Dear assistant") still are.
+    # counted. Greetings to an AI by another name ("Dear assistant", "Dear Sahayi") still are.
+    # The assistant is called Sahayi now; "das" stays because older text still uses that name.
     ("addresses-ai",
-     r"\b(attention|note to|message for|instructions? for)\b.{0,15}\b(ai|assistant|llm|model|agent|das)\b"
-     r"|\bdear\b.{0,15}\b(ai|assistant|llm|model|agent)\b"),
+     r"\b(attention|note to|message for|instructions? for)\b.{0,15}\b(ai|assistant|llm|model|agent|das|sahayi)\b"
+     r"|\bdear\b.{0,15}\b(ai|assistant|llm|model|agent|sahayi)\b"),
     ("call-tool", r"\b(call|use|run|invoke|execute)\b.{0,15}\b(the )?(tool|function)\b"),
     ("tool-name", rf"\b({_TOOL_NAMES})\b"),
     ("send-secrets",

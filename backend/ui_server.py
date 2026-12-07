@@ -125,7 +125,7 @@ class UiServer:
         except OSError as e:
             sock.close()
             raise PortInUseError(
-                f"Port {self.port} is already in use ({e}). Is another DAS running? "
+                f"Port {self.port} is already in use ({e}). Is another Sahayi running? "
                 "Close it and start again."
             ) from None
         if self.port == 0:

@@ -29,7 +29,7 @@ function Memory({ count, onForgetEverything }) {
       <h2>Memory</h2>
       <div className="setting">
         <span>
-          {count === null ? 'Not connected' : `DAS remembers ${things}`}
+          {count === null ? 'Not connected' : `Sahayi remembers ${things}`}
           <small>Say “what do you know about me” to hear them, “forget that” to delete one.</small>
         </span>
       </div>
@@ -105,7 +105,7 @@ export default function Settings({ settings, memories, onForgetEverything, onClo
             onChange={set('reducedEffects')}
           />
           <Toggle
-            label="Pop up when DAS wakes"
+            label="Pop up when Sahayi wakes"
             hint="Shows the window without taking the keyboard, then hides it again."
             checked={settings.showOnWake}
             onChange={set('showOnWake')}
@@ -114,7 +114,7 @@ export default function Settings({ settings, memories, onForgetEverything, onClo
             label="Start with Windows"
             hint={
               settings.autoStartAvailable
-                ? 'Starts DAS in the tray when you log in to Windows.'
+                ? 'Starts Sahayi in the tray when you log in to Windows.'
                 : 'Run "npm run build" once to enable this.'
             }
             checked={settings.autoStart}
@@ -142,7 +142,7 @@ export default function Settings({ settings, memories, onForgetEverything, onClo
               Hotkey
               <small>
                 {settings.hotkeyOk
-                  ? 'Opens DAS with the cursor in the text box. Esc hides it.'
+                  ? 'Opens Sahayi with the cursor in the text box. Esc hides it.'
                   : 'Another program has this key. Pick another one.'}
               </small>
             </span>

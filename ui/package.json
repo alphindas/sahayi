@@ -2,7 +2,7 @@
   "name": "das-ui",
   "version": "0.1.0",
   "private": true,
-  "description": "DAS desktop UI: particle orb, captions and side panel",
+  "description": "Sahayi desktop UI: particle orb, captions and side panel",
   "main": "out/main/index.js",
   "scripts": {
     "postinstall": "install-electron",

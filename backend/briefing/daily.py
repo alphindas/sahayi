@@ -355,14 +355,14 @@ def briefing_tool(ctx):
     ctx.end_reply = True
     mark_given()
     print(f"[DAS] Briefing: {made.counts}.")
-    return "DAS gave the briefing. Say nothing more."
+    return "Sahayi gave the briefing. Say nothing more."
 
 
 TOOLS = [
     Tool(
         name="briefing", group="briefing", risk="read", icon="calendar", func=briefing_tool, private=True,
         wants_ctx=True,
-        description=("The day's briefing (events, reminders, mail, GitHub, weather), spoken by DAS itself. "
+        description=("The day's briefing (events, reminders, mail, GitHub, weather), spoken by Sahayi itself. "
                      "For 'what does my day look like'."),
         parameters={"type": "object", "properties": {}},
         describe=lambda a: "Give the daily briefing",

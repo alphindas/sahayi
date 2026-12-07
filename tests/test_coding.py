@@ -402,7 +402,7 @@ def test_status_while_running_and_after(repo, tmp_path, fresh_manager):
     assert "Not done yet: the coding job on demo has been running for" in run_tool(
         "coding_job_status", {}, context("is the coding job done", []))
     assert fresh_manager.done_event.wait(20)
-    assert "DAS will give the summary" in run_tool("coding_job_status", {}, context("is it done", []))
+    assert "Sahayi will give the summary" in run_tool("coding_job_status", {}, context("is it done", []))
     fresh_manager.take()
     assert "ended as done. Files changed: 0." in run_tool("coding_job_status", {}, context("is it done", []))
 

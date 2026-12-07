@@ -46,7 +46,7 @@ def test_reads_the_window_in_front_and_says_which(desk):
 
 
 def test_after_the_hotkey_the_window_behind_das_is_read(desk):
-    desk["windows"] = [(1, "DAS", "electron.exe"), (200, "tooltip", "x.exe"), (2, "Notes - Notepad", "notepad.exe"),
+    desk["windows"] = [(1, "Sahayi", "electron.exe"), (200, "tooltip", "x.exe"), (2, "Notes - Notepad", "notepad.exe"),
                        (3, "Other", "other.exe")]
     desk["front"] = 1
     read()
@@ -61,7 +61,7 @@ def test_the_foreground_window_wins_over_the_z_order(desk):
 
 
 def test_no_window(desk):
-    desk["windows"] = [(1, "DAS", "electron.exe")]
+    desk["windows"] = [(1, "Sahayi", "electron.exe")]
     assert read()[0].startswith("Error")
 
 

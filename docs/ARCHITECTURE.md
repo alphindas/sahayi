@@ -1,4 +1,4 @@
-# DAS architecture
+# Sahayi architecture
 
 The Python backend does the voice work (mic, speech-to-text, LLM, voice). The
 desktop UI only **shows** what is happening and collects your on-screen
@@ -44,10 +44,10 @@ without a backend.
 
 ### Barge-in
 
-`DAS_BARGE_IN=wake` (default): saying the wake word while DAS thinks or talks stops it.
+`DAS_BARGE_IN=wake` (default): saying the wake word while Sahayi thinks or talks stops it.
 `DAS_BARGE_IN=voice`: starting to talk stops it (0.4 s of speech in a row); use
-headphones, or DAS hears itself. On barge-in the speaker queue is emptied (silence
-within one 20 ms block), both threads are stopped and joined, and DAS goes straight
+headphones, or Sahayi hears itself. On barge-in the speaker queue is emptied (silence
+within one 20 ms block), both threads are stopped and joined, and Sahayi goes straight
 to listening. The conversation history keeps only the sentences that had started
 playing, plus "…". Questions asked for a tool (approvals, "morning or the evening?") are
 left out of history: it has no tool calls, so the model could copy a question as its own.
@@ -59,8 +59,8 @@ One line per turn is printed and appended to `logs/latency.jsonl`
 
 | Stage | Measures |
 |---|---|
-| `wake` | Scoring time of the wake-word model for the audio that woke DAS. Not the time you took to say it |
-| `vad` | Quiet time after you stopped talking before DAS decided you had finished (about 1200 ms, set by `DAS_SILENCE_SECONDS`) |
+| `wake` | Scoring time of the wake-word model for the audio that woke Sahayi. Not the time you took to say it |
+| `vad` | Quiet time after you stopped talking before Sahayi decided you had finished (about 1200 ms, set by `DAS_SILENCE_SECONDS`) |
 | `stt` | The Sarvam speech-to-text call |
 | `llm_first_token` | From sending the question to the first thing the model sends back in its **first request**: a word or the start of a tool call. Private reasoning does not count; later requests (after tools) never do |
 | `tts_first_audio` | From the first speech request of the turn (a sentence, or an approval question) to hearing it |
@@ -98,7 +98,7 @@ Run it from the `ui` folder: `npm install`, then `npm run demo` (demo) or
 
 Any website open in your browser can try `new WebSocket('ws://127.0.0.1:8765/ws')`.
 The browser's cross-site (CORS) protection does **not** block WebSockets. Without
-checks, a web page could read your captions, or send a fake `approve` and make DAS
+checks, a web page could read your captions, or send a fake `approve` and make Sahayi
 send an email.
 
 ### What the backend does
@@ -106,7 +106,7 @@ send an email.
 1. **Listen on `127.0.0.1` only**, never `0.0.0.0`. If port 8765 is already taken,
    stop with a clear error.
 2. **Make a new random token at every startup:** `secrets.token_urlsafe(32)`.
-   Write it to `%LOCALAPPDATA%\DAS\ws_token` **before** opening the port. Write to
+   Write it to `%LOCALAPPDATA%\Sahayi\ws_token` **before** opening the port. Write to
    a temporary file first, then `os.replace`, so the UI never reads half a token.
    Delete the file on a clean exit. Never print or log the token, and never put it
    in the repo.
@@ -146,7 +146,7 @@ token.
 
 - The Electron main process reads the token. It uses the `DAS_WS_TOKEN`
   environment variable if set (meant for testing), otherwise the file
-  `%LOCALAPPDATA%\DAS\ws_token`. A leftover `DAS_WS_TOKEN` overrides the file and
+  `%LOCALAPPDATA%\Sahayi\ws_token`. A leftover `DAS_WS_TOKEN` overrides the file and
   will get the connection rejected.
 - It reads the token again before **every** attempt, so a backend restart needs
   no UI restart.
@@ -164,7 +164,7 @@ token.
 A program already running **as your Windows user** can read the token file. Also,
 if another program takes port 8765 while the backend is not running, the UI will
 send it whatever token is in the file, and that program could then show fake
-captions or approvals. Clicking Approve there reaches only that program, not DAS.
+captions or approvals. Clicking Approve there reaches only that program, not Sahayi.
 The token it learned stops working when the backend next starts and makes a new one.
 
 ## Message format
@@ -240,7 +240,7 @@ you speak -> STT -> LLM (streaming) --tool_calls--> executor --> tool function
 4. The LLM continues (at most **4 tool calls per request**). If it wants a fifth, it gets
    one last round **without tools** and is told to say, in the user's language, that it
    stopped because of the limit.
-5. Tool calls and results live only inside one turn. History keeps only what DAS said,
+5. Tool calls and results live only inside one turn. History keeps only what Sahayi said,
    without the approval questions.
 
 ### Risk levels
@@ -257,13 +257,13 @@ even a harmless local action like "open Calculator" needs a "yes".
 
 ### Spoken approvals
 
-DAS says what it is about to do, as a question (for example "Send email to Rahul about the
+Sahayi says what it is about to do, as a question (for example "Send email to Rahul about the
 meeting?"). The same text, with Approve / Cancel buttons, is shown on screen.
 
-1. DAS first **finishes anything it was already saying**.
+1. Sahayi first **finishes anything it was already saying**.
 2. It speaks the question.
 3. It **closes the speaker** and drops the mic audio captured while its voice was audible
-   (plus 0.1 s of echo), so nothing heard while DAS talked can count as an answer. Audio
+   (plus 0.1 s of echo), so nothing heard while Sahayi talked can count as an answer. Audio
    captured *after* its voice ended is kept, so a quick "Yes." that starts while the speaker
    is closing is not lost. The question's trailing silence is cut. Only then does it
    listen (up to 6 s, with short-answer end-of-speech rules: 0.1 s of speech is enough,
@@ -273,7 +273,7 @@ meeting?"). The same text, with Approve / Cancel buttons, is shown on screen.
    much audio was dropped and kept. The answer is read by `parse_answer`. Yes: yes, yeah, yep, okay, haan, sheri, shari,
    ശരി, athe, അതെ. No: no, nope, cancel, stop, venda, വേണ്ട, illa, ഇല്ല, not, never. Only
    answers of four words or fewer count, and a mix of yes and no words is unclear.
-   Unclear or silence: DAS says "Please say yes or no." **once**, then it is a no.
+   Unclear or silence: Sahayi says "Please say yes or no." **once**, then it is a no.
 6. A button press works at any moment. The first answer wins; a later one is ignored.
 7. A timeout (60 s), a barge-in or cancel, or a lost connection is always a no.
 
@@ -295,7 +295,7 @@ meeting?"). The same text, with Approve / Cancel buttons, is shown on screen.
 
 ### Limits built into the tools
 
-- **`open_path`**: only inside your user folder, the DAS project, and any folders in
+- **`open_path`**: only inside your user folder, this project (`D:\das`), and any folders in
   `DAS_ALLOWED_FOLDERS` (added to those two). The *real* path is checked after resolving
   `..`, symlinks and junctions. Program and script files (.exe .bat .cmd .ps1 .vbs .vbe
   .js .jse .wsf .msi .lnk .scr .py .pyw .hta .cpl .reg .jar .com .msc .appref-ms, and also
@@ -308,7 +308,7 @@ meeting?"). The same text, with Approve / Cancel buttons, is shown on screen.
 - **`read_page`**: http/https on ports 80/443 only, no user names in the address. The host
   name is resolved and **every** address must be public (not loopback, private, link-local,
   carrier-grade NAT or multicast; IPv4-in-IPv6 is unwrapped). Redirects are followed by
-  hand (max 5) and each hop is checked again, so a public page cannot send DAS to
+  hand (max 5) and each hop is checked again, so a public page cannot send Sahayi to
   `127.0.0.1:8765` or the router. After connecting, the real peer address is checked too.
   Text pages only, 2 MB and 15 s at most.
 - **`web_search`**: Tavily (free tier, key `TAVILY_API_KEY` in `.env`). Titles, snippets
@@ -317,7 +317,7 @@ meeting?"). The same text, with Approve / Cancel buttons, is shown on screen.
 ### Latency additions
 
 New stage `tools` (total time in tools) and count `tool_calls`. Time the user spends
-answering an approval (from the end of DAS's question until the answer) is not counted in
+answering an approval (from the end of Sahayi's question until the answer) is not counted in
 `tools`, is subtracted from `total` only where it falls before the first sound, and is
 logged as `approval_wait` in `logs/latency.jsonl`.
 
@@ -343,7 +343,7 @@ voice -> LLM -> list_emails / read_email / list_events   (read, untrusted, priva
   Refresh token: Windows Credential Manager (`DAS` / `google`). Access tokens: memory only.
   A missing, expired or revoked login is a ToolError that tells the user how to log in. The app
   is in Google's "Testing" mode, so the login lasts 7 days and must be repeated weekly. The login
-  date is stored with the token; from day 6 DAS prints a warning at startup and sends a `notice`
+  date is stored with the token; from day 6 Sahayi prints a warning at startup and sends a `notice`
   to the UI (`google_auth.login_notice`).
 - **Approval message** has an optional `details` field (`{"type":"approval","id","text","details"}`).
   The UI shows it as plain text in a scrollable box; lines starting with the warning sign are red.
@@ -362,7 +362,7 @@ voice -> LLM -> list_emails / read_email / list_events   (read, untrusted, priva
 Windows login
    |  Run key "com.das.assistant":  electron.exe "D:\das\ui" --hidden
    v
-Electron main (ui/src/main/index.js)                 tray: Show/Hide, Backend status, Restart DAS,
+Electron main (ui/src/main/index.js)                 tray: Show/Hide, Backend status, Restart Sahayi,
    |  starts, watches, stops                          Demo, Always on top, Pop up on wake,
    v                                                  Start with Windows, Open log folder, Quit
 BackendProcess (ui/src/main/backend.js)
@@ -385,7 +385,7 @@ read is required: a thread blocked in `sys.stdin.buffer.read()` crashes Python a
 | Code | Meaning | Electron does |
 |---|---|---|
 | 0 | stopped normally | nothing |
-| 3 | port 8765 taken: another DAS runs | state `external`: use that one, no restart |
+| 3 | port 8765 taken: another Sahayi runs | state `external`: use that one, no restart |
 | 4 | cannot start: `.env` / key missing (message `[DAS] Cannot start: ...`) | state `config`: tray balloon with the reason, no restart |
 | other | crash | state `waiting`: restart after 2, 4, 8, 16, 30 s; after 8 quick crashes state `failed` |
 
@@ -399,7 +399,7 @@ while there is no connection. When the backend is back, its own states take over
 - `supervisor.log`: Electron's notes (start, exit code, last lines of a crash). Cut at 100 KB.
 
 ### The microphone heals itself (`Microphone` in `backend/audio/record.py`)
-While DAS waits for the wake word (`enter_idle`/`leave_idle` in `wait_for_wake_word`; no speaker is
+While Sahayi waits for the wake word (`enter_idle`/`leave_idle` in `wait_for_wake_word`; no speaker is
 open then):
 1. no audio for 2 s: reopen once, quietly; only a second failure is a `MicError` (error orb);
 2. 10 s or more between reads: the PC slept, reopen;
@@ -419,10 +419,10 @@ backend that had given up a fresh start.
 ```
 cd D:\das\ui
 npm run build              build the UI (and main process) into ui\out
-npm run autostart:on       start DAS (hidden, in the tray) when you log in to Windows
+npm run autostart:on       start Sahayi (hidden, in the tray) when you log in to Windows
 npm run autostart:status   say whether it is on, and what Windows will run
 npm run autostart:off      turn it off again
-npm run launch             start DAS now, like at login, without logging out (quit the old one first)
+npm run launch             start Sahayi now, like at login, without logging out (quit the old one first)
 npm test                   the JavaScript tests (supervisor, restart policy)
 ```
 Also: tray menu or Settings, "Start with Windows". Or Task Manager, Startup apps. Or by hand:
@@ -448,7 +448,7 @@ tools) and its cached tokens. Words said before a quick tool (pc, reminders, not
 dropped on the small route, so there is one confirmation.
 Escalation happens only before a tool has run. Rate limits: a **daily** 429 marks the model in
 `data/groq_limits.json` until Groq's retry-after; a short per-minute one is waited out, a longer
-one moves on. When no model is left DAS says it has hit today's limit and the banner shows when
+one moves on. When no model is left Sahayi says it has hit today's limit and the banner shows when
 it resets.
 
 ### Logs
@@ -477,7 +477,7 @@ used only in tool arguments.
 **Refused tool call:** if Groq rejects a tool call and no tool has run in this turn, the agent asks
 once more; after a tool has run it never does.
 Set up once: `python -m backend.audio.local_models` (into `backend/models/`, gitignored). A
-network, server, key or rate error keeps DAS offline for 5 minutes; out of credits for 1 hour.
+network, server, key or rate error keeps Sahayi offline for 5 minutes; out of credits for 1 hour.
 Offline speech that is not clearly understood is refused, never guessed; a spoken yes/no must be
 clearly English. Without the models, Sarvam errors are shown as before.
 
@@ -537,7 +537,7 @@ an answer picks nothing, so nothing is set.
 The language is Malayalam if the text has Malayalam letters, else English.
 
 The global hotkey (`ui/src/main/hotkey.js`, default Ctrl+Alt+Space) shows the window and puts the
-cursor in the text box; Esc hides DAS.
+cursor in the text box; Esc hides Sahayi.
 
 ### Sums and conversions (`tools/calc.py`)
 `calculate` walks an `ast` tree with an allow-list (never `eval`). `convert` uses fixed unit tables,
@@ -561,7 +561,7 @@ Each sentence is spoken with the voice for its own script. A sentence mostly in 
   `voice_loop.respond` before any model call.
 - `tools/find_file.py`: a level-by-level `os.scandir` walk with a time and entry limit; hidden,
   system, linked and code folders are skipped. `recall()` lets `open_path` take a found name.
-- `tools/screen.py`: pick the front window (not DAS's) -> blocklist -> UI Automation text ->
+- `tools/screen.py`: pick the front window (not Sahayi's) -> blocklist -> UI Automation text ->
   OCR of that window if there is little -> security-code check.
 
 ## Block 2c: conversation mode and media
@@ -571,7 +571,7 @@ that started with the wake word, `Assistant.conversation` is set and the next ro
 `follow_up()` instead of waiting for the wake word:
 
 1. `why_stop_listening()`: closed, setting off, alarm due, typed request, media started, error.
-2. Drop what the mic heard while DAS was audible (`TurnResult.sound_ended_at` + 0.1 s).
+2. Drop what the mic heard while Sahayi was audible (`TurnResult.sound_ended_at` + 0.1 s).
 3. `audio/record.wait_for_speech`: nothing is recorded; half a second is kept. Speech must last
    0.2 s and be 3x louder than the room (`Microphone.room_level()`, measured while waiting for
    the wake word). While another program plays sound (`audio/other_audio.py`), only the wake
@@ -615,7 +615,7 @@ Without voice: `python -m backend.jobs.find`.
 ```
 "ask Claude Code to ..." -> tool (your words must name Claude) -> command.py: allow-listed git repo,
 level, flags checked -> yes/no (edit, run) -> job.py: claude -p in the background
--> idle? -> DAS speaks the summary; answer and changed files in the side panel and data/code/
+-> idle? -> Sahayi speaks the summary; answer and changed files in the side panel and data/code/
 ```
 
 - `command.py` holds the safety rules (tools per level, deny list, environment).

@@ -4,7 +4,7 @@ import { balloonForAlert, balloonForMissed } from '../src/main/notices.js'
 
 test('a ringing alarm makes a notification', () => {
   assert.deepEqual(balloonForAlert({ kind: 'alarm', text: 'Alarm 7:00 AM' }), {
-    title: 'DAS: Alarm',
+    title: 'Sahayi: Alarm',
     content: 'Alarm 7:00 AM'
   })
   assert.equal(balloonForAlert({ kind: 'other', text: 'x' }), null)

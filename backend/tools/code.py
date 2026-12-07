@@ -60,7 +60,7 @@ def details(a):
 
 def ask_claude_code(project, path, task, access, uncommitted, ctx):
     job.manager.start(project, path, task, access, ctx.lang, ctx.silent)
-    return (f"Claude Code has started on {project} in the background. DAS will tell the user the result when it "
+    return (f"Claude Code has started on {project} in the background. Sahayi will tell the user the result when it "
             "is done. Say only that it has started.")
 
 
@@ -71,7 +71,7 @@ def coding_job_status():
         long = f"{minutes} minute{'' if minutes == 1 else 's'}" if minutes else f"{running['seconds']:.0f} seconds"
         return f"Not done yet: the coding job on {running['project']} has been running for {long}."
     if job.manager.done_event.is_set():
-        return "The coding job is done. DAS will give the summary as soon as this conversation is over."
+        return "The coding job is done. Sahayi will give the summary as soon as this conversation is over."
     last = job.manager.last
     if last:
         return (f"No coding job is running. The last one, on {last['project']}, ended as {last['outcome']}. "

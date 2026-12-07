@@ -291,7 +291,7 @@ def test_the_tool_speaks_it_and_tells_the_model_nothing(world):
     ctx = ToolContext()
     ctx.speak = spoken.append
     result = Executor().run_call("briefing", "{}", ctx)
-    assert result == "DAS gave the briefing. Say nothing more."
+    assert result == "Sahayi gave the briefing. Say nothing more."
     assert any("Priya" in line for line in spoken) and "Priya" not in result
     assert ctx.end_reply and ctx.private and not daily.is_due(MORNING)
 

@@ -563,7 +563,7 @@ class Assistant:
         """"Remember my password is ...": refused here, before the model or the history see it."""
         lang = "ml-IN" if lang == "ml-IN" else "en-IN"
         line = sensitive.REFUSAL[lang]
-        print("[You] (hidden: it holds something DAS does not keep)")
+        print("[You] (hidden: it holds something Sahayi does not keep)")
         if silent:
             self.send({"type": "caption", "who": "das", "text": line, "lang": lang, "final": True})
             return False, None
